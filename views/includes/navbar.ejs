@@ -1,0 +1,246 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300">
+
+<style>
+    .ab a {
+        color: #222;
+        text-decoration: none;
+    }
+    
+    .ab-top,
+    .ab-bar {
+        display: flex;
+        align-items: center;
+        padding: 14px 4.5vw;
+    }
+    
+    .ab-top {
+        justify-content: space-between;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .ab .ab-logo {
+        color: #ff385c;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    
+    .ab-pill {
+        display: flex;
+        align-items: center;
+        padding: 6px 8px;
+        border: 1px solid #ddd;
+        border-radius: 40px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+    }
+    
+    .ab-pill input {
+        width: 120px;
+        border: 0;
+        outline: 0;
+        text-align: center;
+        font-weight: 600;
+    }
+    
+    .ab-pill input+input {
+        border-left: 1px solid #ddd;
+    }
+    
+    .ab-pill button {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: #ff385c;
+        color: #fff;
+    }
+    
+    .ab-right {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-weight: 600;
+        font-size: .9rem;
+    }
+    
+    .ab details {
+        position: relative;
+    }
+    
+    .ab summary {
+        list-style: none;
+        cursor: pointer;
+    }
+    
+    .ab-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 6px 5px 14px;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+    }
+    
+    .ab-user .fa-circle-user {
+        font-size: 2rem;
+        color: #717171;
+    }
+    
+    .ab-menu {
+        position: absolute;
+        right: 0;
+        top: 115%;
+        z-index: 20;
+        min-width: 170px;
+        padding: 8px 0;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    }
+    
+    .ab-menu a,
+    .ab-menu input,
+    .ab-menu button {
+        display: block;
+        margin: 4px 12px;
+    }
+    
+    .ab-bar {
+        gap: 16px;
+    }
+    
+    .ab-arrow {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+        background: #fff;
+    }
+    
+    .ab-cats {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        justify-content: safe space-between;
+        gap: 30px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    
+    .ab .ab-cats a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 6px;
+        font-size: .78rem;
+        white-space: nowrap;
+        opacity: .7;
+        border-bottom: 2px solid transparent;
+    }
+    
+    .ab .ab-cats a:hover {
+        opacity: 1;
+        border-color: #222;
+    }
+    
+    .ab-cats .material-symbols-outlined {
+        font-size: 28px;
+    }
+    
+    .ab-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        font-size: .82rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    
+    .ab-box input {
+        appearance: none;
+        width: 42px;
+        height: 26px;
+        margin-left: 24px;
+        border-radius: 20px;
+        background: #b0b0b0 radial-gradient(circle 11px at 13px 13px, #fff 98%, transparent) no-repeat;
+        cursor: pointer;
+    }
+    
+    .ab-box input:checked {
+        background-color: #222;
+        background-position: 16px 0;
+    }
+    
+    .tax {
+        display: none;
+    }
+    
+    .show-tax .tax {
+        display: inline;
+    }
+    
+    @media (max-width: 900px) {
+        .ab-logo,
+        .ab-right>a,
+        .ab-right>i,
+        .ab-pill input+input,
+        .ab-bar>label {
+            display: none !important;
+        }
+    }
+</style>
+
+<div class="ab">
+    <div class="ab-top">
+        <a href="/listings" class="ab-logo"><i class="fa-regular fa-compass"></i> nestora</a>
+        <form class="ab-pill" action="/listings">
+            <input name="where" placeholder="Anywhere">
+            <input placeholder="Any week">
+            <input placeholder="Add guests">
+            <button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <div class="ab-right">
+            <a href="/listings/new">Nestora your home</a>
+            <i class="fa-solid fa-globe"></i>
+            <details>
+                <summary class="ab-user"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-circle-user"></i></summary>
+                <div class="ab-menu">
+                    <% if (locals.currUser) { %>
+
+                        <a href="/logout">Log out</a>
+                        <% } else { %>
+                            <a href="/signup">Sign up</a>
+                            <a href="/login">Log in</a>
+                            <% } %>
+                </div>
+            </details>
+        </div>
+    </div>
+
+
+    <% if (locals.allListings) { %>
+        <div class="ab-bar">
+            <button type="button" class="ab-arrow" onclick="abCats.scrollBy({left:-300,behavior:'smooth'})">‹</button>
+            <div class="ab-cats" id="abCats">
+                <% [["Bed & breakfasts","coffee"],["Camping","camping"],["Castles","castle"],["Top of the world","flag"],["Arctic","ac_unit"],["Vineyards","wine_bar"],["Domes","roofing"],["Design","architecture"],["A-frames","cabin"]].forEach(([name, icon]) => { %>
+                    <a href="/listings?category=<%= encodeURIComponent(name) %>"><span class="material-symbols-outlined"><%= icon %></span><%= name %></a>
+                    <% }) %>
+            </div>
+            <button type="button" class="ab-arrow" onclick="abCats.scrollBy({left:300,behavior:'smooth'})">›</button>
+            <details>
+                <summary class="ab-box"><i class="fa-solid fa-sliders"></i> Filters</summary>
+                <form class="ab-menu" action="/listings">
+                    <input type="number" name="max" placeholder="Max price ₹">
+                    <button>Apply</button>
+                </form>
+            </details>
+            <label class="ab-box">Display total with taxes
+      <input type="checkbox" onchange="document.body.classList.toggle('show-tax', this.checked)">
+    </label>
+        </div>
+        <% } %>
+</div>

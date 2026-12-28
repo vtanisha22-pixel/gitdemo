@@ -1,0 +1,89 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h3>
+                <%= listing.title %>
+            </h3>
+
+            <div class="card">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem; object-fit: cover;" />
+                <div class="card-body">
+                    <p class="card-text">
+                        <i><%= listing.owner ? listing.owner.username : "Unknown" %></i>
+                        <br>
+                        <%= listing.description %>
+                    </p>
+                    <p>₹
+                        <%= listing.price %>
+                    </p>
+                    <p>
+                        <%= listing.location %>,
+                            <%= listing.country %>
+                    </p>
+                </div>
+            </div>
+
+            <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
+                <a href="/listings/<%= listing._id %>/edit" class="btn mt-2" style="background-color: #B76E79; color: white;">Edit</a>
+                <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+                    <button type="submit" class="btn btn-danger mt-2">Delete this Listing</button>
+                </form>
+                <% } %>
+        </div>
+
+        <div class="col-8 offset-2 mb-3">
+            <hr>
+            <% if (currUser) { %>
+                <h4>Leave a Review</h4>
+                <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+                    <div class="mb-3 mt-3">
+                        <span class="form-label d-block">Rating</span>
+                        <fieldset class="star-rating">
+                            <% for (let i = 5; i >= 1; i--) { %>
+                                <input type="radio" id="star<%= i %>" name="review[rating]" value="<%= i %>" required />
+                                <label for="star<%= i %>">★</label>
+                                <% } %>
+                        </fieldset>
+                        <div class="invalid-feedback">Please select a rating</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Comments</label>
+                        <textarea name="review[comment]" id="comment" rows="3" class="form-control" required></textarea>
+                        <div class="invalid-feedback">Please add feedback for reviews</div>
+                    </div>
+                    <button class="btn btn-outline-dark">Submit</button>
+                </form>
+                <% } else { %>
+                    <p><a href="/login">Login</a> to leave a review.</p>
+                    <% } %>
+
+                        <hr>
+                        <p><b>All Reviews</b></p>
+                        <div class="row">
+                            <% for (let review of listing.reviews) { %>
+                                <div class="card col-5 ms-3 mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">@
+                                            <%= review.author ? review.author.username : "Unknown" %>
+                                        </h5>
+                                        <div class="star-result">
+                                            <% for (let i = 1; i <= 5; i++) { %>
+                                                <span class="<%= i <= review.rating ? 'filled' : '' %>">★</span>
+                                                <% } %>
+                                        </div>
+                                        <p class="card-text">
+                                            <%= review.comment %>
+                                        </p>
+                                        <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+                                            <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                                <button class="btn btn-sm btn-dark">Delete</button>
+                                            </form>
+                                            <% } %>
+                                    </div>
+                                </div>
+                                <% } %>
+                        </div>
+        </div>
+    </div>
