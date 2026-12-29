@@ -34,7 +34,10 @@
                     <label for="country" class="form-label">Country</label>
                     <input id="country" name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
                 </div>
-
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <input type="text" id="category" name="listing[category]" value="<%= listing.category || '' %>" class="form-control" required>
+                </div>
                 <button class="btn btn-dark">Edit</button>
 
             </form>

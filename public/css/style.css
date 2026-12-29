@@ -604,3 +604,12 @@ input,
 .fa-compass {
     color: #ff385c !important;
 }
+
+.listing-card {
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.listing-card:hover {
+    transform: scale(1.03);
+    opacity: 0.85;
+}
