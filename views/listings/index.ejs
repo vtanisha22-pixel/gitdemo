@@ -105,30 +105,4 @@
         <button type="button" class="arrow" onclick="catList.scrollBy({left:300,behavior:'smooth'})">›</button>
         <button type="button" class="box" onclick="priceForm.hidden = !priceForm.hidden">☷ Filters</button>
         <label class="box">Display total with taxes
-    <input type="checkbox" onchange="document.body.classList.toggle('show-tax', this.checked)">
-  </label>
-    </div>
-
-    <form id="priceForm" action="/listings" class="mb-3" hidden>
-        <input type="number" name="max" placeholder="Max price ₹">
-        <button>Apply</button>
-    </form>
-
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1">
-        <% for (let item of allListings) { %>
-            <div class="col mb-4">
-                <a href="/listings/<%= item._id %>" class="listing-link">
-                    <div class="card">
-                        <img src="<%= item.image && item.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem">
-                        <div class="card-body">
-                            <h5 class="card-title mt-2">
-                                <%= item.title %>
-                            </h5>
-                            <p class="card-text">₹
-                                <%= (item.price || 0).toLocaleString("en-IN") %> night <small class="tax">+18% tax</small></p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <% } %>
-    </div>
+        <input type="checkbox"

@@ -3,6 +3,7 @@
         const mapToken = "<%= process.env.MAP_TOKEN %>";
         const coordinates = <%-JSON.stringify(listing.geometry && listing.geometry.coordinates && listing.geometry.coordinates.length ? listing.geometry.coordinates : [77.41, 23.26]) %>;
     </script>
+
     <div class="row">
         <div class="col-8 offset-2">
             <h3>
@@ -18,6 +19,9 @@
                     </p>
                     <p>₹
                         <%= listing.price %>
+                    </p>
+                    <p>Category:
+                        <%= listing.category || "Not added" %>
                     </p>
                     <p>
                         <%= listing.location %>,
@@ -41,12 +45,12 @@
                 <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
                     <fieldset class="star-rating">
                         <% for (let i = 5; i >= 1; i--) { %>
-                            <input type="radio" id="star<%= i %>" name="review[rating]" value="<%= i %>" required>
+                            <input type="radio" id="star<%= i %>" name="review[rating]" value="<%= i %>" <%=i===5 ? "checked" : "" %> required>
                             <label for="star<%= i %>">★</label>
                             <% } %>
                     </fieldset>
                     <textarea name="review[comment]" rows="3" class="form-control mb-3" placeholder="Comments" required></textarea>
-                    <button class="btn btn-outline-dark">Submit</button>
+                    <button type="submit" class="btn btn-outline-dark">Submit</button>
                 </form>
                 <% } else { %>
                     <p><a href="/login">Login</a> to leave a review.</p>
@@ -83,7 +87,3 @@
 
                                 <hr>
                                 <h3>Where you'll be</h3>
-                                <div id="map" style="height: 400px;"></div>
-        </div>
-    </div>
-    <script src="/js/map.js"></script>
