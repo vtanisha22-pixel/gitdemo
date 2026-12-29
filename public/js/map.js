@@ -1,9 +1,9 @@
 const mapBox = document.getElementById("map");
 
 if (typeof mapboxgl === "undefined") {
-    mapBox.textContent = "Mapbox library load nahi hui";
+    mapBox.textContent = "The Mapbox library did not load.";
 } else if (!mapToken) {
-    mapBox.textContent = "MAP_TOKEN khali hai";
+    mapBox.textContent = "MAP_TOKEN is missing.";
 } else {
     mapboxgl.accessToken = mapToken;
 
@@ -14,9 +14,9 @@ if (typeof mapboxgl === "undefined") {
         zoom: 9,
     });
 
+    map.addControl(new mapboxgl.NavigationControl());
     map.on("error", (e) => {
         console.error(e.error);
-        alert("Map error: " + e.error.message);
     });
 
     const popup = new mapboxgl.Popup({ offset: 25 })
