@@ -1,17 +1,29 @@
-mapboxgl.accessToken = mapToken;
+const mapBox = document.getElementById("map");
 
-const map = new mapboxgl.Map({
-    container: "map",
-    style: "mapbox://styles/mapbox/streets-v12",
-    center: coordinates,
-    zoom: 9,
-});
+if (typeof mapboxgl === "undefined") {
+    mapBox.textContent = "Mapbox library load nahi hui";
+} else if (!mapToken) {
+    mapBox.textContent = "MAP_TOKEN khali hai";
+} else {
+    mapboxgl.accessToken = mapToken;
 
-const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
-    "<h6></h6><p>Exact location provided after booking!</p>"
-);
+    const map = new mapboxgl.Map({
+        container: "map",
+        style: "mapbox://styles/mapbox/streets-v12",
+        center: coordinates,
+        zoom: 9,
+    });
 
-new mapboxgl.Marker({ color: "red" })
-    .setLngLat(coordinates)
-    .setPopup(popup)
-    .addTo(map);
+    map.on("error", (e) => {
+        console.error(e.error);
+        alert("Map error: " + e.error.message);
+    });
+
+    const popup = new mapboxgl.Popup({ offset: 25 })
+        .setHTML("<p>Exact location provided after booking!</p>");
+
+    new mapboxgl.Marker({ color: "red" })
+        .setLngLat(coordinates)
+        .setPopup(popup)
+        .addTo(map);
+}
