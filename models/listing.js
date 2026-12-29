@@ -30,7 +30,9 @@ const listingSchema = new Schema({
             default: undefined,
         },
     },
-    category: String,
+    category: {
+        type: String,
+    },
 
 });
 
