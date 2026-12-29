@@ -43,7 +43,9 @@ app.use((req, res, next) => {
     res.on("finish", () => console.log("Jawab gaya:", res.statusCode, req.originalUrl));
     next();
 });
-
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
