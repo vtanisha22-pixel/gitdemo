@@ -613,3 +613,16 @@ input,
     transform: scale(1.03);
     opacity: 0.85;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+.ab-cats {
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+.ab-cats a {
+    scroll-snap-align: start;
+}
